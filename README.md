@@ -13,6 +13,8 @@ Tout reste sur le Mac : l'app n'envoie aucune donnée.
 
 Il faut macOS 14 ou plus récent.
 
+### Compiler soi-même
+
 Les outils en ligne de commande suffisent (`xcode-select --install`), pas besoin de Xcode complet.
 
 ```bash
@@ -20,6 +22,12 @@ Les outils en ligne de commande suffisent (`xcode-select --install`), pas besoin
 ```
 
 Glisser ensuite `Ma RAM.app` dans Applications.
+
+### Télécharger une version compilée
+
+Chaque push est compilé par GitHub Actions. Dans l'onglet **Actions**, ouvrir la dernière compilation réussie et télécharger `Ma-RAM` (il faut être connecté à GitHub).
+
+L'app n'est pas signée avec un compte développeur Apple : macOS bloque donc le premier lancement. Pour l'autoriser, aller dans Réglages Système > Confidentialité et sécurité.
 
 ## Comment c'est mesuré
 

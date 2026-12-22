@@ -1,0 +1,31 @@
+name: Compilation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compiler
+        run: ./build.sh
+      - name: Vérifier
+        run: |
+          lipo -info "Ma RAM.app/Contents/MacOS/MaRAM"
+          codesign --verify --strict "Ma RAM.app"
+          "Ma RAM.app/Contents/MacOS/MaRAM" --print
+      # ditto conserve les droits d'exécution et la signature.
+      - name: Empaqueter
+        run: ditto -c -k --keepParent "Ma RAM.app" Ma-RAM.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Ma-RAM
+          path: Ma-RAM.zip
+          if-no-files-found: error
