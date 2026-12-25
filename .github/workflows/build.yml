@@ -18,14 +18,14 @@ jobs:
         run: ./build.sh
       - name: Vérifier
         run: |
-          lipo -info "Ma RAM.app/Contents/MacOS/MaRAM"
-          codesign --verify --strict "Ma RAM.app"
-          "Ma RAM.app/Contents/MacOS/MaRAM" --print
+          lipo -info "Ram Tracking mac os.app/Contents/MacOS/RamTracking"
+          codesign --verify --strict "Ram Tracking mac os.app"
+          "Ram Tracking mac os.app/Contents/MacOS/RamTracking" --print
       # ditto conserve les droits d'exécution et la signature.
       - name: Empaqueter
-        run: ditto -c -k --keepParent "Ma RAM.app" Ma-RAM.zip
+        run: ditto -c -k --keepParent "Ram Tracking mac os.app" Ram-Tracking-mac-os.zip
       - uses: actions/upload-artifact@v7
         with:
-          name: Ma-RAM
-          path: Ma-RAM.zip
+          name: Ram-Tracking-mac-os
+          path: Ram-Tracking-mac-os.zip
           if-no-files-found: error

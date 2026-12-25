@@ -1,4 +1,6 @@
-# Ma RAM
+<img src="Resources/AppIcon.svg" width="128" alt="Icône de Ram Tracking mac os">
+
+# Ram Tracking mac os
 
 Petite app native pour macOS qui montre la consommation de mémoire depuis la barre de menus.
 
@@ -21,11 +23,11 @@ Les outils en ligne de commande suffisent (`xcode-select --install`), pas besoin
 ./build.sh
 ```
 
-Glisser ensuite `Ma RAM.app` dans Applications.
+Glisser ensuite `Ram Tracking mac os.app` dans Applications.
 
 ### Télécharger une version compilée
 
-Chaque push est compilé par GitHub Actions. Dans l'onglet **Actions**, ouvrir la dernière compilation réussie et télécharger `Ma-RAM` (il faut être connecté à GitHub).
+Chaque push est compilé par GitHub Actions. Dans l'onglet **Actions**, ouvrir la dernière compilation réussie et télécharger `Ram-Tracking-mac-os` (il faut être connecté à GitHub).
 
 L'app n'est pas signée avec un compte développeur Apple : macOS bloque donc le premier lancement. Pour l'autoriser, aller dans Réglages Système > Confidentialité et sécurité.
 
@@ -39,8 +41,12 @@ L'app n'est pas signée avec un compte développeur Apple : macOS bloque donc le
 
 ```bash
 # Afficher les mesures dans le terminal
-"Ma RAM.app/Contents/MacOS/MaRAM" --print
+"Ram Tracking mac os.app/Contents/MacOS/RamTracking" --print
 
 # Dessiner le panneau dans une image (options : --dark, --warning)
-"Ma RAM.app/Contents/MacOS/MaRAM" --preview apercu.png
+"Ram Tracking mac os.app/Contents/MacOS/RamTracking" --preview apercu.png
 ```
+
+### Icône
+
+`Resources/AppIcon.icns` est l'icône intégrée à l'app. Elle est tirée de `AppIcon.svg`. Le fichier ne contient volontairement pas d'images 16 et 32 px : macOS 27 les afficherait rétrécies sur une plaque grise.
