@@ -1,8 +1,8 @@
 #!/bin/zsh
-# Compile « Ram Tracking mac os.app » dans ce dossier.
+# Compile « Ram Tracking MacOS.app » dans ce dossier.
 set -e
 cd "${0:a:h}"
-APP="Ram Tracking mac os.app"
+APP="Ram Tracking MacOS.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 # Binaire universel : Apple Silicon et Intel.
@@ -17,7 +17,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>local.ram-tracking-mac-os</string>
-<key>CFBundleName</key><string>Ram Tracking mac os</string>
+<key>CFBundleName</key><string>Ram Tracking MacOS</string>
 <key>CFBundleExecutable</key><string>RamTracking</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
